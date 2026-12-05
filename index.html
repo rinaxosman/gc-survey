@@ -555,6 +555,49 @@
             :fullscreen .panel:has(.candidates) .candidate { min-height: 85px; padding: 10px; }
             :fullscreen .panel:has(.candidates) .candidate .avatar { width: 65px; height: 65px; }
         }
+    
+        /* Expand revealed results to fill the screen without fixed row heights. */
+        @media (min-width: 901px) {
+            :fullscreen body:has(.panel > .winner) {
+                min-height: 100dvh;
+                display: flex;
+                flex-direction: column;
+            }
+            :fullscreen body:has(.panel > .winner) main {
+                flex: 1;
+                display: flex;
+                flex-direction: column;
+                margin-bottom: 14px;
+            }
+            :fullscreen .panel:has(> .winner) {
+                flex: 1;
+                display: flex;
+                flex-direction: column;
+            }
+            :fullscreen .panel:has(> .winner) .winner {
+                flex: 2 0 auto;
+                align-content: center;
+            }
+            :fullscreen .panel:has(> .winner) .barrow {
+                flex: 1 0 auto;
+                margin-block: 2px;
+            }
+            :fullscreen .panel:has(> .winner) .track {
+                height: clamp(18px, 3vh, 32px);
+            }
+            :fullscreen .panel:has(> .winner) .bottom {
+                margin-top: 14px;
+            }
+        }
+        @media (min-width: 901px) and (min-height: 850px) {
+            :fullscreen .panel:has(> .winner) .winnerfaces .avatar {
+                width: clamp(85px, 11vh, 125px);
+                height: clamp(85px, 11vh, 125px);
+            }
+            :fullscreen .panel:has(> .winner) .winner strong {
+                font-size: clamp(38px, 5.5vh, 68px);
+            }
+        }
     </style>
 </head>
 
